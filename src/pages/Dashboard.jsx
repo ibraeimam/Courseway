@@ -9,7 +9,7 @@ export default function Dashboard() {
   const stat = (label, value, helper) => <article className="h-[132px] rounded-xl border border-[var(--border)] bg-[var(--white)] px-6 py-4 shadow-[0_4px_16px_rgba(20,43,79,0.05)] max-md:px-5"><span className="text-[var(--muted)]">{label}</span><strong className="block text-[32px] leading-[44px] text-[var(--navy)]">{value}</strong><small className="text-xs text-[var(--muted)]">{helper}</small></article>;
   return (
     <div className="mx-auto mb-16 mt-8 w-[calc(100%-160px)] max-w-[1280px] max-xl:w-[calc(100%-48px)] max-md:mt-6">
-      <section className="flex min-h-[180px] items-center justify-between rounded-xl bg-[var(--navy)] p-6 text-white max-md:block max-md:min-h-[248px]">
+      <section className="flex min-h-[180px] items-center justify-between rounded-xl bg-[var(--hero)] p-6 text-white max-md:block max-md:min-h-[248px]">
         <div><span className="text-[11px] font-bold tracking-[0.45px] text-[#93b4f8]">FALL 2026 / REGISTRATION OPEN</span><h1 className="mb-2 mt-[13px] text-[32px] leading-[46px] max-md:mt-2.5 max-md:text-[28px] max-md:leading-[38px]">Welcome back, Maya.</h1><p className="m-0 text-[#d6e4f8]">Your next semester is taking shape.</p></div>
         <Link className="flex min-h-12 w-[240px] items-center justify-center rounded-lg bg-[var(--blue)] px-5 text-sm font-bold text-white no-underline max-md:mt-11 max-md:w-full" to="/catalog">Browse courses</Link>
       </section>

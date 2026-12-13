@@ -19,7 +19,7 @@ export default function CourseCard({ course }) {
   };
   return (
     <article className="flex min-h-[320px] flex-col rounded-xl border border-[var(--border)] bg-[var(--white)] p-6 shadow-[0_4px_16px_rgba(20,43,79,0.05)]">
-      <span className={`inline-flex w-fit items-center rounded-md px-[10px] py-1 text-xs font-bold ${status === "Registered" ? "bg-[#ecfdf5] text-[#047857]" : status === "Full" ? "bg-[#fffbeb] text-[#92400e]" : "bg-[var(--soft)] text-[var(--blue)]"}`}>{status}</span>
+      <span className={`inline-flex w-fit items-center rounded-md px-[10px] py-1 text-xs font-bold ${status === "Registered" ? "bg-[var(--success-bg)] text-[var(--success-text)]" : status === "Full" ? "bg-[#fffbeb] text-[#92400e]" : "bg-[var(--soft)] text-[var(--blue)]"}`}>{status}</span>
       <div className="mt-4 text-xs font-bold text-[var(--muted)]">{course.code} · {course.credits} CREDITS</div>
       <h3 className="mb-2 mt-2 text-[20px] text-[var(--navy)]">{course.title}</h3>
       <p className="min-h-[42px] m-0 text-[var(--muted)] leading-[1.45]">{course.description}</p>

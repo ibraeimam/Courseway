@@ -7,6 +7,7 @@ import CourseCatalog from "./pages/CourseCatalog";
 import CourseDetails from "./pages/CourseDetails";
 import MyCourses from "./pages/MyCourses";
 import MySchedule from "./pages/MySchedule";
+import AdminDashboard from "./pages/AdminDashboard";
 import PortalLayout from "./components/layout/PortalLayout";
 import { useApp } from "./context/AppContext";
 import Modal from "./components/common/Modal";
@@ -14,7 +15,7 @@ import Toast from "./components/common/Toast";
 
 export default function App() {
   const location = useLocation();
-  const { modal, setModal, toast } = useApp();
+  const { modal, setModal, toast, role } = useApp();
   useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
   const auth = location.pathname === "/login" || location.pathname === "/create";
   return (
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="/detail" element={<CourseDetails />} />
           <Route path="/courses" element={<MyCourses />} />
           <Route path="/schedule" element={<MySchedule />} />
+          <Route path="/admin" element={role === "admin" ? <AdminDashboard /> : <Navigate to="/dashboard" replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>}

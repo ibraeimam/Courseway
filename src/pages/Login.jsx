@@ -8,7 +8,7 @@ import { useApp } from "../context/AppContext";
 
 export default function Login() {
   const navigate = useNavigate();
-  const { showToast } = useApp();
+  const { showToast, setRole } = useApp();
   const [values, setValues] = useState({ email: "maya.bennett@university.edu", password: "courseway2026" });
   const [errors, setErrors] = useState({});
   const submit = (event) => {
@@ -17,7 +17,17 @@ export default function Login() {
     if (!isValidEmail(values.email)) next.email = "Enter a valid university email.";
     if (values.password.length < 8) next.password = "Password must be at least 8 characters.";
     setErrors(next);
-    if (!Object.keys(next).length) navigate("/dashboard");
+    if (!Object.keys(next).length) {
+      if (values.email.trim().toLowerCase() === "dr.faroq@university.edu") {
+        setRole("admin");
+        localStorage.setItem("courseway-role", "admin");
+        navigate("/admin");
+      } else {
+        setRole("student");
+        localStorage.setItem("courseway-role", "student");
+        navigate("/dashboard");
+      }
+    }
   };
   return (
     <main className="grid min-h-screen bg-[var(--white)] md:grid-cols-[650px_1fr] max-md:grid-cols-1">

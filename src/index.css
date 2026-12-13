@@ -12,6 +12,11 @@
   --bg: #f8fafc;
   --soft: #eff6ff;
   --danger: #b45309;
+  --hero: #142b4f;
+  --success-bg: #ecfdf5;
+  --success-text: #047857;
+  --danger-bg: #fffafa;
+  --danger-text: #8b2d2d;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -23,6 +28,11 @@ body.dark {
   --muted: #94a3b8;
   --bg: #0f172a;
   --soft: #1e3a5f;
+  --hero: #142b4f;
+  --success-bg: #102f2b;
+  --success-text: #86efac;
+  --danger-bg: #3a2026;
+  --danger-text: #fecaca;
 }
 
 * { box-sizing: border-box; }
