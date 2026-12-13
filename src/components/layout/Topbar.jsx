@@ -1,5 +1,5 @@
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { LogOut, Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
 import { useApp } from "../../context/AppContext";
 
@@ -9,8 +9,11 @@ export default function Topbar({ active }) {
   const { dark, setDark, student } = useApp();
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const isAdmin = location.pathname === "/admin";
   const toggle = () => setDark((value) => !value);
+  const logout = () => {
+    setOpen(false);
+    navigate("/login");
+  };
   return (
     <>
       <header className="h-[88px] border-b border-[var(--border)] bg-[var(--white)] flex items-center max-md:h-[76px]">
@@ -22,7 +25,7 @@ export default function Topbar({ active }) {
           </nav>
           <div className="ml-auto flex items-center gap-[22px] max-[900px]:hidden">
             <button className="grid size-8 place-items-center border-0 bg-transparent text-[var(--navy)]" onClick={toggle} aria-label="Toggle dark mode">{dark ? <Moon size={21} /> : <Sun size={21} />}</button>
-            <div className="grid gap-0.5"><strong className="text-sm text-[var(--slate)]">{isAdmin ? "Administrator" : student.name}</strong><span className="text-xs text-[var(--muted)]">{isAdmin ? "Admin account" : `ID ${student.id}`}</span></div>
+            <div className="grid gap-0.5"><strong className="text-sm text-[var(--slate)]">{student.name}</strong><span className="text-xs text-[var(--muted)]">ID {student.id}</span></div>
           </div>
           <button className="ml-auto hidden border-0 bg-transparent text-[var(--navy)] max-[900px]:block" onClick={() => setOpen(true)} aria-label="Open navigation"><Menu size={25} /></button>
         </div>
@@ -34,6 +37,7 @@ export default function Topbar({ active }) {
             {isAdmin ? <Link to="/admin" onClick={() => setOpen(false)} className="flex h-[52px] items-center border-b border-[var(--border)] text-sm font-bold no-underline text-[var(--blue)]">Admin dashboard</Link> :
               links.map(([route, label]) => <Link key={route} to={`/${route}`} onClick={() => setOpen(false)} className={`flex h-[52px] items-center border-b border-[var(--border)] text-sm font-bold no-underline ${location.pathname === `/${route}` ? "text-[var(--blue)]" : "text-[var(--muted)]"}`}>{label}</Link>)}
             <button className="mt-6 min-h-12 rounded-lg border border-[var(--border)] bg-[var(--white)] text-[var(--blue)] font-bold" onClick={toggle}>{dark ? "Light mode" : "Dark mode"}</button>
+            <button className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--white)] text-sm font-bold text-[var(--muted)]" onClick={logout}><LogOut size={17} />Log out</button>
           </nav>
         </aside>
       </div>}

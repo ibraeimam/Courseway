@@ -42,7 +42,7 @@ button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 
-.timetable-grid { grid-template-columns: 80px repeat(5, minmax(0, 1fr)); }
+.timetable-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .class-block-1 { top: 100px; }
 .class-block-2 { top: 300px; }
 .class-block-3 { top: 200px; }
