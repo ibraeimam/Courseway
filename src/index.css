@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --blue: #2563eb;
+  --navy: #142b4f;
+  --muted: #64748b;
+  --slate: #1e293b;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --green: #10b981;
+  --orange: #f59e0b;
+  --bg: #f8fafc;
+  --soft: #eff6ff;
+  --danger: #b45309;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body.dark {
+  --navy: #dbeafe;
+  --slate: #e2e8f0;
+  --white: #15253d;
+  --border: #334155;
+  --muted: #94a3b8;
+  --bg: #0f172a;
+  --soft: #1e3a5f;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; color: var(--slate); background: var(--bg); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+
+.timetable-grid { grid-template-columns: 80px repeat(5, minmax(0, 1fr)); }
+.class-block-1 { top: 100px; }
+.class-block-2 { top: 300px; }
+.class-block-3 { top: 200px; }
+.drawer-enter { animation: drawer-in 180ms ease-out; }
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }

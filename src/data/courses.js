@@ -1,0 +1,8 @@
+export const courses = [
+  { title: "Operating Systems", code: "CS 301", credits: 3, department: "Computer Science", state: "Available", schedule: "Tue, Thu · 14:00–15:30", capacity: "60 capacity · 48 registered · 12 seats", description: "Explore processes, memory management, and the systems behind modern computing." },
+  { title: "Data Structures", code: "CS 201", credits: 3, department: "Computer Science", state: "Registered", schedule: "Mon, Wed · 09:00–10:30", capacity: "40 capacity · 28 registered · 12 seats", description: "Build efficient solutions with lists, trees, graphs, and core algorithms." },
+  { title: "Principles of Economics", code: "ECON 101", credits: 3, department: "Economics", state: "Full", schedule: "Mon, Wed · 11:00–12:30", capacity: "40 capacity · 40 registered · 0 seats", description: "Understand how markets, choices, and policy shape everyday life." },
+  { title: "Human–Computer Interaction", code: "CS 305", credits: 3, department: "Computer Science", state: "Available", schedule: "Mon, Wed · 14:00–15:30", capacity: "35 capacity · 22 registered · 13 seats", description: "Design thoughtful, accessible digital experiences through research." },
+  { title: "Linear Algebra", code: "MATH 204", credits: 3, department: "Mathematics", state: "Registered", schedule: "Tue, Thu · 11:00–12:30", capacity: "45 capacity · 31 registered · 14 seats", description: "Study matrices, vectors, and linear systems for real-world problem solving." },
+  { title: "Academic Writing", code: "ENG 102", credits: 3, department: "English", state: "Registered", schedule: "Fri · 10:00–12:00", capacity: "30 capacity · 24 registered · 6 seats", description: "Develop strong research, argument, and academic writing skills." },
+];

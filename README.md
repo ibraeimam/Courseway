@@ -1,23 +1,19 @@
 # courseway
 
-A responsive implementation of the provided Courseway Figma student portal.
+Courseway is a responsive React student portal for browsing and managing Fall 2026 courses.
 
-## Run
+## Run locally
 
 ```bash
-python3 -m http.server 4173
+npm install
+npm run dev
 ```
 
-Open `http://127.0.0.1:4173`.
+## Production build
 
-## Included interactions
+```bash
+npm run build
+npm run preview
+```
 
-- Login and account creation validation
-- Dashboard, course catalog, course details, my courses, and schedule routes
-- Course search and department filtering
-- Course registration and drop confirmation flows
-- Empty course and schedule states
-- Mobile navigation drawer
-- Light and dark themes
-
-All student data is frontend-simulated. Authentication, password reset, enrollment persistence, and course data require backend integration.
+The app uses React, Vite, Tailwind CSS v4, React Router, Lucide icons, React Context, and localStorage-backed theme and enrollment state. Authentication and course enrollment are frontend simulations.
